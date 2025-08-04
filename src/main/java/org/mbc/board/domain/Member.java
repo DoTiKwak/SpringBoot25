@@ -46,12 +46,12 @@ public class Member extends BaseEntity {
     public void changeDel(boolean del) {
         this.del = del;
     }
-    
+
     // 권한변경용 메서드 (기본은 user권한인데 admin 권한추가가 가능)
     public void addRole(MemberRole memberRole) {
         this.roleSet.add(memberRole);
     }
-    
+
     // 권한초기화용
     public void clearRoles() {
         this.roleSet.clear(); // Set<>에 객체 삭제

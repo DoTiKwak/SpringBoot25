@@ -6,6 +6,7 @@ import lombok.extern.log4j.Log4j2;
 import org.mbc.board.dto.MemberJoinDTO;
 import org.mbc.board.security.dto.MemberSecurityDTO;
 import org.mbc.board.service.MemberService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -43,12 +44,12 @@ public class MemberController {
         log.info("MemberController.joinGet..... ");
         // url이 넘어오면 프론트로 페이지 출력용
     }
-    
+
     @PostMapping("/join") // http://localhost/member/join post메서드로 처리됨
     public String joinPost(MemberJoinDTO memberJoinDTO, RedirectAttributes redirectAttributes){
-    // html에서 넘어오는 데이터 처리용
-    
-        log.info("MemberController.joinPost..... "); 
+        // html에서 넘어오는 데이터 처리용
+
+        log.info("MemberController.joinPost..... ");
         log.info(memberJoinDTO);
 
         try{
@@ -64,9 +65,10 @@ public class MemberController {
         return "redirect:/member/login"; //회원가입 성공시 로그인 페이지로 이동
 
         // return "redirect:/board/list"; // 회원가입 후에 리스트 페이지로 이동
-        
+
     }
 
+    @PreAuthorize("isAuthenticated()") // 로그인한 상태이면!!! (권한에 상관없음)
     @GetMapping("/modify")  // http://localhost/member/modify
     public void memberModifyGet(Authentication authentication ){
         // void -> templates/member/join.html
@@ -76,8 +78,10 @@ public class MemberController {
     }
 
     @PostMapping("/modify") // http://localhost/member/join post메서드로 처리됨
-    public String memberModifyPost(MemberSecurityDTO memberSecurityDTO, RedirectAttributes redirectAttributes){
+    public String memberModifyPost(Authentication authentication, RedirectAttributes redirectAttributes){
         // html에서 넘어오는 데이터 처리용
+
+        MemberSecurityDTO memberSecurityDTO = (MemberSecurityDTO) authentication.getPrincipal();
 
         log.info("MemberController.memberModifyPost..... ");
         log.info(memberSecurityDTO);
